@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>もりかわ式マウスピース矯正｜八尾・アリオ直結</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --mint: #2EC4B6;
+  --mint-light: #A8E6CF;
+  --mint-pale: #E8F8F5;
+  --coral: #FF6B6B;
+  --coral-light: #FF9A9A;
+  --coral-pale: #FFF0F0;
+  --yellow: #FFD93D;
+  --yellow-light: #FFF3C4;
+  --purple: #6C5CE7;
+  --purple-light: #A29BFE;
+  --navy: #2D3436;
+  --text: #2D3436;
+  --text-sub: #636E72;
+  --text-light: #B2BEC3;
+  --bg: #FEFEFE;
+  --bg-cream: #FFF9F0;
+  --bg-mint: #F0FBF9;
+  --white: #FFFFFF;
+  --shadow-pop: 0 8px 30px rgba(46,196,182,0.15);
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.06);
+  --shadow-float: 0 12px 40px rgba(0,0,0,0.1);
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.container { max-width: 840px; margin: 0 auto; padding: 0 20px; }
+
+.poppins { font-family: 'Poppins', sans-serif; }
+
+/* ===== Animations ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(2deg); }
+  66% { transform: translateY(-5px) rotate(-1deg); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.aos {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.aos.visible { opacity: 1; transform: translateY(0); }
+
+/* Decorative blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+/* ===== Section styling ===== */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint-pale);
+  color: var(--mint);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  font-weight: 900;
+  line-height: 1.6;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.section-heading .accent { color: var(--mint); }
+.section-heading .coral { color: var(--coral); }
+.section-heading .purple { color: var(--purple); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  padding: 60px 0 40px;
+  background: linear-gradient(160deg, #E8F8F5 0%, #FFF9F0 40%, #FFF0F0 80%, #F0F0FF 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+  overflow: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero .blob-1 {
+  width: 300px; height: 300px;
+  background: var(--mint-light);
+  top: -80px; right: -60px;
+}
+
+.hero .blob-2 {
+  width: 200px; height: 200px;
+  background: var(--coral-light);
+  bottom: 10%; left: -40px;
+}
+
+.hero .blob-3 {
+  width: 150px; height: 150px;
+  background: var(--yellow);
+  top: 40%; right: 10%;
+  opacity: 0.15;
+}
+
+.hero .container { position: relative; z-index: 2; }
+
+.hero-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 2px solid var(--mint);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--mint);
+  margin-bottom: 28px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+  box-shadow: 0 4px 16px rgba(46,196,182,0.15);
+}
+
+.hero-top-badge .dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  animation: pulse 2s ease infinite;
+}
+
+.hero-catch {
+  font-size: clamp(1.5rem, 5.5vw, 2.5rem);
+  font-weight: 900;
+  line-height: 1.7;
+  color: var(--navy);
+  margin-bottom: 20px;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+
+.hero-catch .highlight {
+  position: relative;
+  display: inline;
+}
+
+.hero-catch .highlight::after {
+  content: '';
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: 2px;
+  height: 12px;
+  background: var(--yellow);
+  opacity: 0.5;
+  z-index: -1;
+  border-radius: 4px;
+  transform: rotate(-1deg);
+}
+
+.hero-sub {
+  font-size: 0.95rem;
+  color: var(--text-sub);
+  line-height: 2;
+  margin-bottom: 12px;
+  animation: fadeInUp 0.8s ease 0.6s both;
+}
+
+.hero-method {
+  display: inline-block;
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  font-weight: 900;
+  color: var(--mint);
+  background: var(--white);
+  padding: 8px 24px;
+  border-radius: 100px;
+  border: 2px dashed var(--mint);
+  margin-bottom: 36px;
+  animation: fadeInUp 0.8s ease 0.8s both;
+}
+
+/* Doctor photo area in hero */
+.hero-doctor-area {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 36px;
+  animation: fadeInUp 0.8s ease 0.9s both;
+}
+
+.hero-doctor-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--mint);
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(46,196,182,0.2);
+}
+
+.hero-doctor-img svg { width: 100%; height: 100%; }
+
+.hero-doctor-text {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  line-height: 1.8;
+}
+
+.hero-doctor-text strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--navy);
+}
+
+.hero-doctor-text .badge-inline {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--yellow), #FFAA33);
+  color: #7A5200;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 100px;
+  margin-top: 4px;
+}
+
+/* Campaign box */
+.hero-campaign {
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 32px 28px;
+  box-shadow: var(--shadow-float);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  position: relative;
+  animation: fadeInUp 0.8s ease 1s both;
+}
+
+.hero-campaign::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: calc(var(--radius-xl) + 2px);
+  background: linear-gradient(135deg, var(--mint), var(--coral), var(--purple));
+  z-index: -1;
+}
+
+.campaign-ribbon {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--coral), #FF4757);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 6px 28px;
+  border-radius: 100px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(255,107,107,0.3);
+  letter-spacing: 0.05em;
+}
+
+.campaign-price-area {
+  text-align: center;
+  margin: 20px 0 8px;
+}
+
+.price-before {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  text-decoration: line-through;
+}
+
+.price-after {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-weight: 900;
+  color: var(--coral);
+  line-height: 1.2;
+}
+
+.price-after .yen { font-size: 0.4em; vertical-align: top; margin-right: 2px; }
+.price-after .unit { font-size: 0.35em; font-family: 'Zen Maru Gothic', sans-serif; color: var(--text-sub); }
+
+.price-off-tag {
+  display: inline-block;
+  background: var(--yellow);
+  color: #7A5200;
+  font-size: 0.85rem;
+  font-weight: 900;
+  padding: 4px 16px;
+  border-radius: 8px;
+  animation: wiggle 2s ease infinite;
+  margin-top: 4px;
+}
+
+/* Counter */
+.counter-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0;
+  padding: 14px;
+  background: var(--coral-pale);
+  border-radius: var(--radius);
+  border: 1px dashed var(--coral-light);
+}
+
+.counter-box .live-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  animation: pulse 1.5s ease infinite;
+}
+
+.counter-box .num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--coral);
+  margin: 0 4px;
+}
+
+.counter-box span { font-size: 0.88rem; font-weight: 700; color: var(--coral); }
+
+/* CTA */
+.cta-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 20px 32px;
+  background: linear-gradient(135deg, #06C755, #00B348);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-decoration: none;
+  border-radius: 60px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 24px rgba(6,199,85,0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s ease infinite;
+}
+
+.cta-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 32px rgba(6,199,85,0.4); }
+
+.cta-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+.cta-notes {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 0.72rem;
+  color: var(--text-light);
+}
+
+.cta-notes span::before { content: '✓ '; color: var(--mint); font-weight: 700; }
+
+/* ===== PROBLEMS ===== */
+.problems {
+  padding: 90px 0;
+  background: var(--white);
+  position: relative;
+}
+
+.problems-title-area { text-align: center; margin-bottom: 44px; }
+
+.problem-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+
+.p-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--bg-cream);
+  border-radius: var(--radius);
+  transition: transform 0.3s ease;
+  border-left: 4px solid var(--coral-light);
+}
+
+.p-card:hover { transform: translateX(6px); }
+
+.p-card-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--coral-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.p-card-text { font-size: 0.9rem; line-height: 1.9; }
+.p-card-text strong { color: var(--coral); }
+
+.resolve-box {
+  text-align: center;
+  padding: 32px 24px;
+  background: linear-gradient(135deg, var(--mint-pale), #F0F0FF);
+  border-radius: var(--radius-lg);
+  border: 2px dashed var(--mint);
+}
+
+.resolve-box p {
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.8;
+}
+
+.resolve-box .method-name { color: var(--mint); }
+
+/* ===== STRENGTHS ===== */
+.strengths {
+  padding: 90px 0;
+  background: var(--bg-mint);
+  position: relative;
+  overflow: hidden;
+}
+
+.strengths .blob { width: 250px; height: 250px; background: var(--mint-light); top: 20%; right: -80px; }
+
+.strengths-header { text-align: center; margin-bottom: 52px; position: relative; z-index: 2; }
+
+.s-card {
+  position: relative;
+  z-index: 2;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.s-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-pop); }
+
+.s-card-num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  padding: 4px 14px;
+  border-radius: 100px;
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+.s-card:nth-child(1) .s-card-num { background: var(--mint-pale); color: var(--mint); }
+.s-card:nth-child(2) .s-card-num { background: var(--coral-pale); color: var(--coral); }
+.s-card:nth-child(3) .s-card-num { background: var(--yellow-light); color: #B8860B; }
+.s-card:nth-child(4) .s-card-num { background: #F0F0FF; color: var(--purple); }
+
+.s-card-title {
+  font-size: clamp(1.05rem, 3vw, 1.25rem);
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.s-card-body {
+  font-size: 0.88rem;
+  color: var(--text-sub);
+  line-height: 2;
+}
+
+.s-card-body strong { color: var(--text); }
+
+/* Testimonial */
+.testi-box {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--bg-cream);
+  border-radius: var(--radius);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.testi-avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.testi-avatar svg { width: 100%; height: 100%; }
+
+.testi-content { font-size: 0.82rem; color: var(--text-sub); line-height: 1.9; }
+.testi-content .attr { font-size: 0.75rem; color: var(--text-light); margin-top: 4px; }
+
+/* Compare table */
+.s-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 20px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.82rem;
+}
+
+.s-table thead th {
+  padding: 12px 14px;
+  font-weight: 700;
+  text-align: left;
+  font-size: 0.78rem;
+}
+
+.s-table thead th:nth-child(1) { background: var(--bg-cream); color: var(--text-sub); }
+.s-table thead th:nth-child(2) { background: #EEE; color: var(--text-light); }
+.s-table thead th:nth-child(3) { background: var(--mint); color: #fff; }
+
+.s-table tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #F0F0F0;
+}
+
+.s-table .old { color: var(--text-light); }
+.s-table .new { color: var(--mint); font-weight: 700; }
+
+/* ===== DOCTOR ===== */
+.doctor {
+  padding: 90px 0;
+  background: var(--white);
+  position: relative;
+}
+
+.doctor-header { text-align: center; margin-bottom: 48px; }
+
+.doctor-card {
+  background: linear-gradient(160deg, #F8F9FA, #FFF9F0);
+  border-radius: var(--radius-xl);
+  padding: 40px 32px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.doctor-img-area {
+  flex: 0 0 220px;
+  max-width: 220px;
+}
+
+.doctor-img-wrap {
+  width: 100%;
+  aspect-ratio: 3/4;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.doctor-img-wrap svg { width: 100%; height: 100%; }
+
+.doctor-shield {
+  width: 100%;
+  margin-top: 16px;
+  aspect-ratio: 4/3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+
+.doctor-shield svg { width: 100%; height: 100%; }
+
+.doctor-detail { flex: 1; min-width: 260px; }
+
+.doctor-detail h3 {
+  font-size: 1.4rem;
+  font-weight: 900;
+  margin-bottom: 2px;
+}
+
+.doctor-detail .name-en {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+}
+
+.doctor-badge-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.doc-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 100px;
+}
+
+.doc-badge.gold { background: linear-gradient(135deg, #FFD93D, #FFAA33); color: #7A5200; }
+.doc-badge.mint { background: var(--mint-pale); color: var(--mint); }
+
+.doctor-stat {
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  margin-bottom: 20px;
+  line-height: 1.9;
+}
+
+.doctor-stat em { font-style: normal; color: var(--coral); font-weight: 900; }
+
+.doctor-msg {
+  padding: 24px;
+  background: var(--white);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--mint);
+  font-size: 0.88rem;
+  color: var(--text-sub);
+  line-height: 2.1;
+}
+
+/* ===== CASES ===== */
+.cases {
+  padding: 90px 0;
+  background: var(--bg-cream);
+}
+
+.cases-header { text-align: center; margin-bottom: 48px; }
+
+.case-cards { display: flex; flex-direction: column; gap: 24px; }
+
+.case-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
+}
+
+.case-card:hover { transform: translateY(-4px); }
+
+.case-photos {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.case-ph {
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.case-ph svg { width: 100%; height: 100%; display: block; }
+
+.case-arrow-mid {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.9rem;
+  margin: 0 -18px;
+  z-index: 2;
+  box-shadow: 0 2px 12px rgba(46,196,182,0.3);
+}
+
+.case-info {
+  padding: 20px 24px;
+}
+
+.case-info h4 {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.case-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  flex-wrap: wrap;
+}
+
+.case-meta span::before { content: '📋 '; }
+.case-meta span:last-child::before { content: '💰 '; }
+
+.case-note {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  margin-top: 28px;
+}
+
+/* ===== EQUIPMENT ===== */
+.equipment {
+  padding: 90px 0;
+  background: var(--white);
+}
+
+.equip-header { text-align: center; margin-bottom: 48px; }
+
+.equip-cards { display: flex; flex-direction: column; gap: 16px; }
+
+.eq-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 24px;
+  background: var(--bg-mint);
+  border-radius: var(--radius);
+  transition: transform 0.3s ease;
+}
+
+.eq-card:hover { transform: translateX(4px); }
+
+.eq-icon {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+}
+
+.eq-card:nth-child(1) .eq-icon { background: var(--mint-pale); }
+.eq-card:nth-child(2) .eq-icon { background: var(--coral-pale); }
+.eq-card:nth-child(3) .eq-icon { background: var(--yellow-light); }
+
+.eq-body h4 { font-size: 0.95rem; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+.eq-body p { font-size: 0.85rem; color: var(--text-sub); line-height: 1.9; }
+
+/* ===== ACCESS ===== */
+.access {
+  padding: 90px 0;
+  background: var(--bg-mint);
+}
+
+.access-header { text-align: center; margin-bottom: 48px; }
+
+.access-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.acc-card {
+  padding: 24px 20px;
+  background: var(--white);
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease;
+}
+
+.acc-card:hover { transform: translateY(-4px); }
+
+.acc-icon { font-size: 2rem; margin-bottom: 8px; animation: bounce 3s ease infinite; }
+.acc-title { font-size: 0.88rem; font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+.acc-desc { font-size: 0.78rem; color: var(--text-sub); line-height: 1.8; }
+
+/* ===== FAQ ===== */
+.faq {
+  padding: 90px 0;
+  background: var(--white);
+}
+
+.faq-header { text-align: center; margin-bottom: 48px; }
+
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+
+.faq-item {
+  background: var(--bg-cream);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.faq-item:hover { box-shadow: var(--shadow-card); }
+
+.faq-q {
+  padding: 20px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.faq-q-badge {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-q-text { flex: 1; font-size: 0.9rem; font-weight: 700; color: var(--navy); line-height: 1.7; }
+
+.faq-toggle {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  color: var(--mint);
+  transition: transform 0.3s ease;
+  margin-top: 2px;
+}
+
+.faq-item.open .faq-toggle { transform: rotate(45deg); }
+
+.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+.faq-item.open .faq-a { max-height: 300px; }
+
+.faq-a-inner {
+  padding: 0 24px 20px;
+  padding-left: 66px;
+  font-size: 0.85rem;
+  color: var(--text-sub);
+  line-height: 2;
+}
+
+/* ===== STEPS ===== */
+.steps {
+  padding: 90px 0;
+  background: var(--bg-cream);
+}
+
+.steps-header { text-align: center; margin-bottom: 48px; }
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.step-list::before {
+  content: '';
+  position: absolute;
+  left: 27px;
+  top: 36px;
+  bottom: 36px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--mint-light), var(--mint));
+  border-radius: 4px;
+}
+
+.step-row {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  position: relative;
+}
+
+.step-circle {
+  flex-shrink: 0;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 4px 16px rgba(46,196,182,0.3);
+}
+
+.step-body { flex: 1; padding-top: 10px; }
+.step-body h4 { font-size: 1rem; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+.step-body p { font-size: 0.85rem; color: var(--text-sub); line-height: 1.9; }
+
+/* ===== FINAL CTA ===== */
+.final-cta {
+  padding: 90px 0;
+  background: linear-gradient(160deg, var(--mint-pale) 0%, #FFF0F0 50%, #F0F0FF 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta .blob { width: 200px; height: 200px; background: var(--coral-light); bottom: -60px; right: -60px; }
+
+.final-box {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: var(--radius-xl);
+  padding: 40px 28px;
+  box-shadow: var(--shadow-float);
+}
+
+.final-box::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--radius-xl) + 3px);
+  background: linear-gradient(135deg, var(--mint), var(--coral), var(--yellow), var(--purple));
+  z-index: -1;
+}
+
+.final-heading {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+.final-price {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: var(--coral);
+}
+
+.final-price .yen { font-size: 0.4em; }
+.final-price .unit { font-size: 0.3em; font-family: 'Zen Maru Gothic', sans-serif; color: var(--text-sub); }
+
+.final-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 24px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--coral);
+}
+
+.final-counter .live-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--coral);
+  animation: pulse 1.5s ease infinite;
+}
+
+.final-counter .num {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+.final-reassure {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin-top: 16px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.3);
+  padding: 28px 0;
+  text-align: center;
+  font-size: 0.72rem;
+}
+
+/* ===== FLOATING CTA ===== */
+.float-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  padding: 10px 16px;
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.08);
+  border-top: 2px solid var(--mint-light);
+}
+
+.float-bar.visible { transform: translateY(0); }
+
+.float-bar .cta-btn { padding: 14px 24px; font-size: 0.9rem; }
+
+.float-bar-sub {
+  text-align: center;
+  font-size: 0.65rem;
+  color: var(--text-light);
+  margin-top: 4px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero { padding: 40px 0 30px; }
+  .hero-doctor-area { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .doctor-card { flex-direction: column; align-items: center; text-align: center; padding: 28px 20px; }
+  .doctor-img-area { flex: none; max-width: 180px; }
+  .doctor-msg { text-align: left; }
+  .access-grid { grid-template-columns: 1fr; }
+  body { padding-bottom: 75px; }
+}
+
+@media (max-width: 480px) {
+  html { font-size: 15px; }
+  .container { padding: 0 14px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="container">
+    <div class="hero-top-badge">
+      <span class="dot"></span>
+      八尾・近鉄八尾駅直結｜アリオ＆リノアス内
+    </div>
+
+    <h1 class="hero-catch">
+      矯正していること、<br>
+      <span class="highlight">誰にもバレたくない</span>——<br>
+      その願い、八尾で叶います。
+    </h1>
+
+    <p class="hero-sub">
+      歯の表面に白い突起（アタッチメント）をつけない。<br>
+      だから、"つけている感ゼロ"の矯正体験。
+    </p>
+
+    <div class="hero-method">🦷 もりかわ式マウスピース矯正</div>
+
+    <!-- Doctor mini intro -->
+    <div class="hero-doctor-area">
+      <div class="hero-doctor-img">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E8F8F5"/><stop offset="100%" stop-color="#A8E6CF"/></linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="100" fill="url(#bg1)"/>
+          <circle cx="100" cy="78" r="32" fill="#2EC4B6" opacity="0.3"/>
+          <circle cx="100" cy="78" r="28" fill="#fff"/>
+          <circle cx="100" cy="75" r="22" fill="#FFD93D" opacity="0.2"/>
+          <ellipse cx="100" cy="72" rx="16" ry="17" fill="#D4A574"/>
+          <ellipse cx="100" cy="80" rx="8" ry="6" fill="#E8C4A0"/>
+          <circle cx="93" cy="70" r="2" fill="#333"/>
+          <circle cx="107" cy="70" r="2" fill="#333"/>
+          <path d="M94 78 Q100 83 106 78" stroke="#333" fill="none" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="84" y="56" width="32" height="14" rx="4" fill="#2D3436" opacity="0.8"/>
+          <path d="M65 110 Q100 95 135 110 L140 170 Q100 155 60 170 Z" fill="#FFFFFF"/>
+          <rect x="95" y="98" width="10" height="20" rx="2" fill="#2EC4B6"/>
+          <text x="100" y="156" text-anchor="middle" font-size="10" fill="#2EC4B6" font-weight="bold" font-family="sans-serif">Dr.</text>
+        </svg>
+      </div>
+      <div class="hero-doctor-text">
+        <strong>院長 森川 康司</strong>
+        インビザライン ダイヤモンドプロバイダー認定医<br>
+        <span class="badge-inline">🏆 全国わずか1%の実績</span>
+      </div>
+    </div>
+
+    <!-- Campaign -->
+    <div class="hero-campaign">
+      <span class="campaign-ribbon">🎉 リニューアル記念キャンペーン</span>
+
+      <div class="campaign-price-area">
+        <div class="price-before">通常 88万円</div>
+        <div class="price-after">
+          <span class="yen">¥</span>80<span class="unit">万円（税込）</span>
+        </div>
+        <div class="price-off-tag">🔥 8万円 OFF</div>
+      </div>
+
+      <div class="counter-box">
+        <span class="live-dot"></span>
+        <span>先着15名様限定 — 残り あと</span>
+        <span class="num">4</span>
+        <span>名様</span>
+      </div>
+
+      <a href="#" class="cta-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで今すぐ無料相談を予約する
+      </a>
+
+      <div class="cta-notes">
+        <span>相談だけでもOK</span>
+        <span>24時間受付</span>
+        <span>無理な勧誘なし</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEMS ===== -->
+<section class="problems">
+  <div class="container">
+    <div class="problems-title-area aos">
+      <span class="section-tag">😟 PROBLEM</span>
+      <h2 class="section-heading">「やりたいけど、踏み出せない」<br>こんな理由で<span class="coral">諦めて</span>いませんか？</h2>
+    </div>
+
+    <div class="problem-cards">
+      <div class="p-card aos">
+        <div class="p-card-icon">😰</div>
+        <p class="p-card-text"><strong>バレるのが嫌。</strong><br>透明マウスピースでも、歯に貼る白い突起の凹凸が気になる…</p>
+      </div>
+      <div class="p-card aos">
+        <div class="p-card-icon">😖</div>
+        <p class="p-card-text"><strong>痛みが怖い。</strong><br>ギュッと締めつけられる痛みに、何ヶ月も耐えられる自信がない…</p>
+      </div>
+      <div class="p-card aos">
+        <div class="p-card-icon">⏳</div>
+        <p class="p-card-text"><strong>待つのが長い。</strong><br>検査してから装置が届くまで1ヶ月。その間ずっとモヤモヤ…</p>
+      </div>
+      <div class="p-card aos">
+        <div class="p-card-icon">🏃‍♀️</div>
+        <p class="p-card-text"><strong>通うのが面倒。</strong><br>仕事や家事の合間に、もっと気軽に行ける場所がいい…</p>
+      </div>
+    </div>
+
+    <div class="resolve-box aos">
+      <p>そのすべてを解決するために生まれたのが<br>
+      <span class="method-name">「もりかわ式マウスピース矯正」</span>です！</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STRENGTHS ===== -->
+<section class="strengths">
+  <div class="blob blob"></div>
+  <div class="container">
+    <div class="strengths-header aos">
+      <span class="section-tag">💪 STRENGTHS</span>
+      <h2 class="section-heading">なぜ<span class="accent">「もりかわ式」</span>は<br>選ばれるのか？</h2>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">STRENGTH 01</span>
+      <h3 class="s-card-title">👀 見た目ゼロストレス——<br>アタッチメント不要だから、本当にバレない</h3>
+      <p class="s-card-body">院内3Dプリンターでアライナー自体の形状を精密カスタマイズ。<strong>突起を原則つけないから、至近距離でも気づかれません。</strong></p>
+      <div class="testi-box">
+        <div class="testi-avatar">
+          <svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="44" fill="#FFE4E1"/><circle cx="44" cy="36" r="14" fill="#F4C2A1"/><ellipse cx="44" cy="70" rx="22" ry="16" fill="#FF9A9A"/><circle cx="39" cy="34" r="1.5" fill="#333"/><circle cx="49" cy="34" r="1.5" fill="#333"/><path d="M40 39 Q44 42 48 39" stroke="#333" fill="none" stroke-width="1.2" stroke-linecap="round"/><path d="M32 24 Q44 18 56 24" fill="#2D3436"/></svg>
+        </div>
+        <div class="testi-content">
+          接客業なので矯正がバレないか不安でしたが、職場の誰にも気づかれませんでした！
+          <div class="attr">— 30代・女性・接客業</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">STRENGTH 02</span>
+      <h3 class="s-card-title">😌 痛みを最小限に——<br>従来の約1/9の力で、やさしく動かす</h3>
+      <p class="s-card-body">最新の「形状記憶素材」が体温（37℃）に反応してじんわりフィット。<strong>約1/9の力</strong>で歯を移動させるので、装着初日の"締めつけ感"が格段に軽減されています。</p>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">STRENGTH 03</span>
+      <h3 class="s-card-title">⚡ 最短当日スタート——<br>院内製作だから、1ヶ月待ちません</h3>
+      <p class="s-card-body">「もりかわ式」は院内ラボで直接製作。<strong>最短当日〜1週間</strong>で治療スタートできます。</p>
+      <table class="s-table">
+        <thead>
+          <tr><th></th><th>従来（外注型）</th><th>もりかわ式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>装置完成まで</td><td class="old">約1ヶ月</td><td class="new">最短当日〜1週間</td></tr>
+          <tr><td>紛失・破損</td><td class="old">再発注で数週間</td><td class="new">即日再製作OK</td></tr>
+          <tr><td>計画の微調整</td><td class="old">メーカー依頼</td><td class="new">院内で即修正</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">STRENGTH 04</span>
+      <h3 class="s-card-title">🛡️ トラブル即対応——<br>外注丸投げしない院内一貫体制</h3>
+      <p class="s-card-body">設計・製作・調整をすべて院内で完結。「装置を失くした」「合わなくなった」という時も<strong>その場で即日対応</strong>。治療の遅れを最小限に抑えます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DOCTOR ===== -->
+<section class="doctor">
+  <div class="container">
+    <div class="doctor-header aos">
+      <span class="section-tag">👨‍⚕️ DOCTOR</span>
+      <h2 class="section-heading">八尾で唯一——<br>全国わずか<span class="accent">1%</span>の認定医</h2>
+    </div>
+
+    <div class="doctor-card aos">
+      <div class="doctor-img-area">
+        <div class="doctor-img-wrap">
+          <svg viewBox="0 0 440 590" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="docBg" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#E8F8F5"/><stop offset="100%" stop-color="#D4EEE8"/></linearGradient>
+            </defs>
+            <rect width="440" height="590" fill="url(#docBg)" rx="16"/>
+            <!-- Body -->
+            <rect x="120" y="340" width="200" height="250" rx="20" fill="#FFFFFF"/>
+            <rect x="180" y="360" width="80" height="20" rx="4" fill="#2EC4B6" opacity="0.6"/>
+            <!-- Head -->
+            <circle cx="220" cy="240" r="80" fill="#F4D5B8"/>
+            <ellipse cx="220" cy="260" rx="28" ry="22" fill="#F0C8A0"/>
+            <!-- Eyes -->
+            <circle cx="195" cy="230" r="6" fill="#333"/>
+            <circle cx="245" cy="230" r="6" fill="#333"/>
+            <circle cx="197" cy="228" r="2" fill="#fff"/>
+            <circle cx="247" cy="228" r="2" fill="#fff"/>
+            <!-- Smile -->
+            <path d="M200 255 Q220 275 240 255" stroke="#333" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Hair -->
+            <path d="M140 210 Q160 140 220 130 Q280 140 300 210" fill="#2D3436"/>
+            <!-- Stethoscope -->
+            <path d="M180 350 Q170 400 190 420" stroke="#2EC4B6" fill="none" stroke-width="3"/>
+            <circle cx="190" cy="425" r="8" fill="#2EC4B6"/>
+            <!-- Name tag -->
+            <rect x="155" y="510" width="130" height="36" rx="8" fill="#2EC4B6" opacity="0.15"/>
+            <text x="220" y="534" text-anchor="middle" font-size="14" fill="#2EC4B6" font-weight="bold" font-family="sans-serif">Dr. Morikawa</text>
+          </svg>
+        </div>
+
+        <div class="doctor-shield">
+          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="shieldBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF9E6"/><stop offset="100%" stop-color="#FFE4A0"/></linearGradient>
+            </defs>
+            <rect width="320" height="240" fill="url(#shieldBg)" rx="12"/>
+            <!-- Shield shape -->
+            <path d="M160 40 L220 65 L220 130 Q220 175 160 200 Q100 175 100 130 L100 65 Z" fill="#FFD93D" opacity="0.3" stroke="#C9A96E" stroke-width="2"/>
+            <path d="M160 55 L210 75 L210 125 Q210 165 160 185 Q110 165 110 125 L110 75 Z" fill="#FFD93D" opacity="0.5"/>
+            <!-- Diamond icon -->
+            <polygon points="160,80 175,110 160,135 145,110" fill="#C9A96E"/>
+            <polygon points="160,80 175,110 160,100" fill="#B8860B" opacity="0.3"/>
+            <!-- Text -->
+            <text x="160" y="218" text-anchor="middle" font-size="11" fill="#8B6914" font-weight="bold" font-family="sans-serif">DIAMOND PROVIDER</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="doctor-detail">
+        <h3>森川 康司</h3>
+        <p class="name-en">Morikawa Koji</p>
+
+        <div class="doctor-badge-row">
+          <span class="doc-badge gold">🏆 ダイヤモンドプロバイダー</span>
+          <span class="doc-badge mint">年間150症例+</span>
+        </div>
+
+        <p class="doctor-stat">
+          年間 <em>150症例以上</em> の実績 — 全国の歯科医師のうち <em>わずか1%</em> しか到達できない水準です。
+        </p>
+
+        <div class="doctor-msg">
+          私のゴールは、"歯を綺麗に並べること"だけではありません。<br><br>
+          噛み合わせが原因で起こる偏頭痛や肩こり、顎まわりのニキビ、ほうれい線——こうした不調まで見据えた"トータルな健康と美しさ"を一人ひとりに設計しています。<br><br>
+          八尾の皆様が、自信に満ちた笑顔でミライを歩めるよう、全力でサポートさせていただきます。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CASES ===== -->
+<section class="cases">
+  <div class="container">
+    <div class="cases-header aos">
+      <span class="section-tag">📸 CASES</span>
+      <h2 class="section-heading">実際の<span class="accent">症例</span>をご覧ください</h2>
+    </div>
+
+    <div class="case-cards">
+      <!-- Case 1 -->
+      <div class="case-card aos">
+        <div class="case-photos">
+          <div class="case-ph">
+            <svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#FFF0F0"/><text x="200" y="130" text-anchor="middle" font-size="48" fill="#FFB3B3">🦷</text><text x="200" y="170" text-anchor="middle" font-size="13" fill="#CC8888" font-family="sans-serif">Before</text><text x="200" y="195" text-anchor="middle" font-size="11" fill="#CC8888" font-family="sans-serif">治療前の写真</text></svg>
+          </div>
+          <div class="case-arrow-mid">→</div>
+          <div class="case-ph">
+            <svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#E8F8F5"/><text x="200" y="130" text-anchor="middle" font-size="48" fill="#A8E6CF">✨</text><text x="200" y="170" text-anchor="middle" font-size="13" fill="#5DAF8B" font-family="sans-serif">After</text><text x="200" y="195" text-anchor="middle" font-size="11" fill="#5DAF8B" font-family="sans-serif">治療後の写真</text></svg>
+          </div>
+        </div>
+        <div class="case-info">
+          <h4>CASE 01｜出っ歯が気になっていた20代女性</h4>
+          <div class="case-meta"><span>治療期間：◯ヶ月</span><span>費用：◯万円（税込）</span></div>
+        </div>
+      </div>
+
+      <!-- Case 2 -->
+      <div class="case-card aos">
+        <div class="case-photos">
+          <div class="case-ph">
+            <svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#FFF5E6"/><text x="200" y="130" text-anchor="middle" font-size="48" fill="#FFD093">🦷</text><text x="200" y="170" text-anchor="middle" font-size="13" fill="#CC9955" font-family="sans-serif">Before</text><text x="200" y="195" text-anchor="middle" font-size="11" fill="#CC9955" font-family="sans-serif">治療前の写真</text></svg>
+          </div>
+          <div class="case-arrow-mid">→</div>
+          <div class="case-ph">
+            <svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#E8F0FF"/><text x="200" y="130" text-anchor="middle" font-size="48" fill="#A8C6EF">✨</text><text x="200" y="170" text-anchor="middle" font-size="13" fill="#5580AA" font-family="sans-serif">After</text><text x="200" y="195" text-anchor="middle" font-size="11" fill="#5580AA" font-family="sans-serif">治療後の写真</text></svg>
+          </div>
+        </div>
+        <div class="case-info">
+          <h4>CASE 02｜ガタガタの歯並びを整えた30代男性</h4>
+          <div class="case-meta"><span>治療期間：◯ヶ月</span><span>費用：◯万円（税込）</span></div>
+        </div>
+      </div>
+
+      <!-- Case 3 -->
+      <div class="case-card aos">
+        <div class="case-photos">
+          <div class="case-ph">
+            <svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#F5F0FF"/><text x="200" y="130" text-anchor="middle" font-size="48" fill="#C4B3FF">🦷</text><text x="200" y="170" text-anchor="middle" font-size="13" fill="#8877BB" font-family="sans-serif">Before</text><text x="200" y="195" text-anchor="middle" font-size="11" fill="#8877BB" font-family="sans-serif">治療前の写真</text></svg>
+          </div>
+          <div class="case-arrow-mid">→</div>
+          <div class="case-ph">
+            <svg viewBox="0 0 400 300"><rect width="400" height="300" fill="#F0FFF0"/><text x="200" y="130" text-anchor="middle" font-size="48" fill="#A8EFCF">✨</text><text x="200" y="170" text-anchor="middle" font-size="13" fill="#55AA77" font-family="sans-serif">After</text><text x="200" y="195" text-anchor="middle" font-size="11" fill="#55AA77" font-family="sans-serif">治療後の写真</text></svg>
+          </div>
+        </div>
+        <div class="case-info">
+          <h4>CASE 03｜すきっ歯が悩みだった40代女性</h4>
+          <div class="case-meta"><span>治療期間：◯ヶ月</span><span>費用：◯万円（税込）</span></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="case-note">※治療結果には個人差があります。詳しくは無料相談にてご説明いたします。</p>
+  </div>
+</section>
+
+<!-- ===== EQUIPMENT ===== -->
+<section class="equipment">
+  <div class="container">
+    <div class="equip-header aos">
+      <span class="section-tag">🔬 EQUIPMENT</span>
+      <h2 class="section-heading">「もりかわ式」を支える<br><span class="accent">世界基準</span>のデジタル設備</h2>
+    </div>
+
+    <div class="equip-cards">
+      <div class="eq-card aos">
+        <div class="eq-icon">📷</div>
+        <div class="eq-body">
+          <h4>3Dスキャナー「iTero 5D」</h4>
+          <p>粘土の型取り不要。光で数分スキャンするだけで、治療後の歯並びをその場で3Dシミュレーション。近赤外線技術で初期虫歯の早期発見にも対応。</p>
+        </div>
+      </div>
+      <div class="eq-card aos">
+        <div class="eq-icon">🦴</div>
+        <div class="eq-body">
+          <h4>矯正専用レントゲン「セファロ」</h4>
+          <p>骨格をミリ単位で分析し、「横顔の美しさ（Eライン）」まで考慮した治療ゴールを設計。噛み合わせの根本から計画を立てます。</p>
+        </div>
+      </div>
+      <div class="eq-card aos">
+        <div class="eq-icon">🖨️</div>
+        <div class="eq-body">
+          <h4>院内3Dプリンター（専用ラボ併設）</h4>
+          <p>スキャンデータから直接マウスピースを出力。外注なしの院内完結だから、スピード・精度・柔軟性を両立。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCESS ===== -->
+<section class="access">
+  <div class="container">
+    <div class="access-header aos">
+      <span class="section-tag">📍 ACCESS</span>
+      <h2 class="section-heading">「続けられるか不安」を<br><span class="accent">ゼロ</span>にする環境です</h2>
+    </div>
+
+    <div class="access-grid">
+      <div class="acc-card aos"><div class="acc-icon">🚉</div><h4 class="acc-title">近鉄八尾駅直結</h4><p class="acc-desc">アリオ＆リノアスと直結。<br>雨の日も濡れずに通院OK。</p></div>
+      <div class="acc-card aos"><div class="acc-icon">📅</div><h4 class="acc-title">365日・年中無休</h4><p class="acc-desc">土日祝・お盆・年末年始も。<br>あなたの都合に合わせます。</p></div>
+      <div class="acc-card aos"><div class="acc-icon">🚗</div><h4 class="acc-title">駐車場3時間無料</h4><p class="acc-desc">アリオ八尾・リノアスの<br>駐車場がそのまま使えます。</p></div>
+      <div class="acc-card aos"><div class="acc-icon">👶</div><h4 class="acc-title">お子様連れ歓迎</h4><p class="acc-desc">キッズスペース完備。<br>ベビーカーのまま入れます。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+  <div class="container">
+    <div class="faq-header aos">
+      <span class="section-tag">❓ FAQ</span>
+      <h2 class="section-heading">よくある<span class="accent">質問</span></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item open aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">80万円以外に追加費用はかかりますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">キャンペーン価格には基本的な矯正治療費が含まれています。もし追加が発生する可能性がある場合は、治療開始前にすべて書面でご説明します。「あとから想定外の請求」は一切ありません。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">本当に痛みは少ないですか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">はい。形状記憶素材は従来の約1/9の力で歯を動かすため、多くの方が「想像よりずっと楽」とおっしゃいます。不安な方は無料相談で詳しくご説明します。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">矯正中に装置を失くしたらどうなりますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">院内で製作しているため、即日再製作が可能です。海外に再発注して数週間待つ心配はありません。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">子どもでも受けられますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">お子様の年齢や歯の状態により最適なプランが異なります。まずは無料相談にてお口の状態を拝見し、最善の選択肢をご提案します。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEPS ===== -->
+<section class="steps">
+  <div class="container">
+    <div class="steps-header aos">
+      <span class="section-tag">📱 HOW TO BOOK</span>
+      <h2 class="section-heading">カンタン<span class="accent">1分</span>！<br>LINE予約の3ステップ</h2>
+    </div>
+
+    <div class="step-list">
+      <div class="step-row aos">
+        <div class="step-circle">1</div>
+        <div class="step-body"><h4>友だち追加</h4><p>下のボタンから「もりかわ歯科 公式LINE」を追加。</p></div>
+      </div>
+      <div class="step-row aos">
+        <div class="step-circle">2</div>
+        <div class="step-body"><h4>日程を選ぶ</h4><p>メニューの「無料相談予約」から、ご希望の日時をタップ。</p></div>
+      </div>
+      <div class="step-row aos">
+        <div class="step-circle">3</div>
+        <div class="step-body"><h4>予約完了！</h4><p>案内に従って入力するだけ。最短1分で完了します。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FINAL CTA ===== -->
+<section class="final-cta">
+  <div class="blob blob"></div>
+  <div class="container">
+    <div class="final-box aos">
+      <div class="final-heading">🎉 リニューアル記念キャンペーン</div>
+
+      <div style="text-align:center;font-size:0.88rem;color:var(--text-light);text-decoration:line-through;">通常 88万円</div>
+      <div class="final-price" style="text-align:center;"><span class="yen">¥</span>80<span class="unit">万円（税込）</span></div>
+
+      <div class="final-counter">
+        <span class="live-dot"></span>
+        残り あと <span class="num">4</span> 名様
+      </div>
+
+      <a href="#" class="cta-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで無料相談を予約する
+      </a>
+
+      <div class="final-reassure">✓ 相談だけでもOK ✓ 24時間受付 ✓ 無理な勧誘なし</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container">© もりかわ歯科 八尾本院｜アリオ八尾・リノアス直結</div>
+</footer>
+
+<!-- ===== FLOATING CTA ===== -->
+<div class="float-bar" id="floatBar">
+  <a href="#" class="cta-btn">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    LINE無料相談｜残り4名様 🔥
+  </a>
+  <div class="float-bar-sub">相談だけでもOK・24時間受付</div>
+</div>
+
+<script>
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+document.querySelectorAll('.aos').forEach(el => obs.observe(el));
+
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+const floatBar = document.getElementById('floatBar');
+const heroSection = document.querySelector('.hero');
+window.addEventListener('scroll', () => {
+  floatBar.classList.toggle('visible', window.scrollY > heroSection.offsetHeight);
+}, { passive: true });
+</script>
+</body>
+</html>
