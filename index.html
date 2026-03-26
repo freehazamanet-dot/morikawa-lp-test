@@ -231,16 +231,28 @@ body {
 }
 
 .hero-method {
-  display: inline-block;
-  font-size: clamp(1rem, 3vw, 1.25rem);
+  display: block;
+  font-size: clamp(1.3rem, 4.5vw, 1.8rem);
   font-weight: 900;
-  color: var(--mint);
-  background: var(--white);
-  padding: 8px 24px;
-  border-radius: 100px;
-  border: 2px dashed var(--mint);
+  color: var(--white);
+  background: linear-gradient(135deg, var(--mint), #1AAA9A);
+  padding: 16px 32px;
+  border-radius: 16px;
   margin-bottom: 36px;
   animation: fadeInUp 0.8s ease 0.8s both;
+  text-align: center;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 24px rgba(46,196,182,0.3);
+  position: relative;
+}
+
+.hero-method .method-sub {
+  display: block;
+  font-size: 0.65em;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 4px;
+  letter-spacing: 0.02em;
 }
 
 /* Doctor photo area in hero */
@@ -970,6 +982,177 @@ body {
 .step-body h4 { font-size: 1rem; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
 .step-body p { font-size: 0.85rem; color: var(--text-sub); line-height: 1.9; }
 
+/* ===== PATIENT GALLERY ===== */
+.patient-gallery {
+  padding: 60px 0;
+  background: var(--bg-cream);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.gallery-item {
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 1;
+  background: var(--white);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 4px;
+  background: linear-gradient(135deg, var(--mint-pale), #FFF9F0);
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  text-align: center;
+  padding: 8px;
+}
+
+.gallery-placeholder .ph-icon { font-size: 1.5rem; }
+
+/* ===== DENTAL LOAN SIMULATION ===== */
+.loan-sim {
+  padding: 60px 0;
+  background: var(--bg-cream);
+}
+
+.loan-sim-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.loan-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 0.88rem;
+}
+
+.loan-table th {
+  background: var(--mint-pale);
+  color: var(--mint);
+  font-weight: 700;
+  padding: 12px 10px;
+  text-align: center;
+  border-bottom: 2px solid var(--mint);
+}
+
+.loan-table td {
+  padding: 12px 10px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  color: var(--text);
+}
+
+.loan-table tr:last-child td { border-bottom: none; }
+
+.loan-table .recommend {
+  background: var(--coral-pale);
+  font-weight: 700;
+}
+
+.loan-table .recommend td { color: var(--coral); }
+
+.loan-note {
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  line-height: 1.8;
+  margin-top: 12px;
+}
+
+/* ===== MEDICAL DEDUCTION ===== */
+.deduction {
+  padding: 60px 0;
+  background: var(--bg-mint);
+}
+
+.deduction-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.deduction-example {
+  background: var(--mint-pale);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  margin: 20px 0;
+}
+
+.deduction-example h4 {
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--mint);
+  margin-bottom: 12px;
+}
+
+.deduction-calc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.deduction-calc .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.deduction-calc .row.total {
+  border-top: 2px solid var(--mint);
+  padding-top: 12px;
+  margin-top: 4px;
+  font-weight: 900;
+  font-size: 1.05rem;
+  color: var(--coral);
+}
+
+.deduction-calc .label { color: var(--text-sub); }
+.deduction-calc .value { font-weight: 700; color: var(--navy); }
+
+.deduction-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 0;
+  font-size: 0.88rem;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.deduction-point .icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mint-pale);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
 /* ===== FINAL CTA ===== */
 .final-cta {
   padding: 90px 0;
@@ -1297,8 +1480,10 @@ body {
 }
 
 .mid-cta-box {
+  position: relative;
   max-width: 500px;
   margin: 0 auto;
+  padding-top: 28px;
 }
 
 .mid-cta-heading {
@@ -1336,98 +1521,67 @@ body {
   box-shadow: 0 2px 8px rgba(0,0,0,0.06);
 }
 
-/* ===== REVIEWS (患者様の声) ===== */
-.reviews {
+/* ===== REASONS (選ばれる理由) ===== */
+.reasons {
   padding: 90px 0;
   background: var(--bg-mint);
   position: relative;
 }
 
-.reviews-header { text-align: center; margin-bottom: 48px; }
+.reasons-header { text-align: center; margin-bottom: 48px; }
 
-.reviews-list { display: flex; flex-direction: column; gap: 16px; }
+.reasons-list { display: flex; flex-direction: column; gap: 16px; }
 
-.review-card {
+.reason-row {
   background: var(--white);
-  border-radius: var(--radius-lg);
-  padding: 28px 24px;
+  border-radius: var(--radius);
+  padding: 24px;
   box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
   transition: transform 0.3s ease;
 }
 
-.review-card:hover { transform: translateY(-3px); }
+.reason-row:hover { transform: translateY(-3px); }
 
-.review-top {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 14px;
-}
-
-.review-avatar {
+.reason-rank {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--white);
+  background: var(--mint);
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
 }
 
-.review-avatar svg { width: 100%; height: 100%; }
+.reason-row:nth-child(1) .reason-rank { background: linear-gradient(135deg, #FFD93D, #C9A96E); }
+.reason-row:nth-child(2) .reason-rank { background: linear-gradient(135deg, #C0C0C0, #9A9A9A); }
+.reason-row:nth-child(3) .reason-rank { background: linear-gradient(135deg, #CD7F32, #A0622E); }
 
-.review-info {}
+.reason-content { flex: 1; min-width: 0; }
 
-.review-name {
-  font-size: 0.82rem;
+.reason-title {
+  font-size: 1rem;
   font-weight: 700;
   color: var(--navy);
+  margin-bottom: 8px;
 }
 
-.review-meta {
-  font-size: 0.72rem;
-  color: var(--text-light);
-}
-
-.review-stars {
-  color: #FFD93D;
-  font-size: 0.88rem;
-  letter-spacing: 2px;
-  margin-bottom: 10px;
-}
-
-.review-text {
+.reason-desc {
   font-size: 0.85rem;
   color: var(--text-sub);
-  line-height: 2;
+  line-height: 1.9;
 }
 
-.review-text strong { color: var(--text); }
-
-.reviews-summary {
-  margin-top: 32px;
-  text-align: center;
-  padding: 24px;
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-}
-
-.reviews-summary-score {
-  font-family: 'Poppins', sans-serif;
-  font-size: 2.4rem;
-  font-weight: 900;
-  color: var(--mint);
-}
-
-.reviews-summary-stars {
-  color: #FFD93D;
-  font-size: 1.2rem;
-  letter-spacing: 3px;
-}
-
-.reviews-summary-text {
-  font-size: 0.78rem;
-  color: var(--text-light);
-  margin-top: 4px;
+@media (max-width: 480px) {
+  .reason-row { padding: 18px 16px; gap: 14px; }
+  .reason-rank { width: 40px; height: 40px; font-size: 1.4rem; }
 }
 
 /* ===== PRICING (料金プラン) ===== */
@@ -1588,6 +1742,107 @@ body {
   font-size: 1.4rem;
 }
 
+/* ===== DIAMOND PROVIDER BANNER ===== */
+.diamond-banner {
+  padding: 48px 0;
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF3D0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.diamond-banner::before {
+  content: '💎';
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  font-size: 120px;
+  opacity: 0.08;
+}
+
+.diamond-inner {
+  text-align: center;
+}
+
+.diamond-eyebrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8B6914;
+  background: rgba(139,105,20,0.1);
+  padding: 4px 16px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+  letter-spacing: 0.08em;
+}
+
+.diamond-heading {
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 900;
+  color: #2D3436;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.diamond-heading .gold {
+  color: #8B6914;
+  position: relative;
+}
+
+.diamond-heading .gold::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: 2px;
+  height: 10px;
+  background: #FFD93D;
+  opacity: 0.4;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.diamond-sub {
+  font-size: 0.95rem;
+  color: #636E72;
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+.diamond-stats {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.diamond-stat {
+  background: white;
+  border-radius: 16px;
+  padding: 20px 28px;
+  box-shadow: 0 4px 16px rgba(139,105,20,0.08);
+  text-align: center;
+  min-width: 140px;
+}
+
+.diamond-stat-value {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #8B6914;
+}
+
+.diamond-stat-label {
+  font-size: 0.78rem;
+  color: #636E72;
+  margin-top: 4px;
+}
+
+@media (max-width: 480px) {
+  .diamond-stats { gap: 12px; }
+  .diamond-stat { min-width: 0; flex: 1; padding: 16px 12px; }
+  .diamond-stat-value { font-size: 1.2rem; }
+}
+
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .hero { padding: 40px 0 30px; }
@@ -1625,17 +1880,17 @@ body {
     </div>
 
     <h1 class="hero-catch">
-      矯正していること、<br>
-      <span class="highlight">誰にもバレたくない</span>——<br>
-      その願い、八尾で叶います。
+      八尾にお住まいの方へ。<br>
+      <span class="highlight">先着15名</span>限定、<br>
+      マウスピース矯正が<span class="highlight">80万円</span>。
     </h1>
 
     <p class="hero-sub">
-      累計<strong>700症例</strong>の実績を持つ専門医が、<br>
-      あなただけの"理想の歯並び"を設計します。
+      累計<strong>700症例</strong>。この経験があるから、<br>
+      治療前に「どこまで治るか」を正確にお伝えできます。
     </p>
 
-    <div class="hero-method">🦷 もりかわ式マウスピース矯正</div>
+    <div class="hero-method">🦷 もりかわ式マウスピース矯正<span class="method-sub">700症例の経験が、あなた専用の治療を設計する</span></div>
 
     <!-- Doctor mini intro -->
     <div class="hero-doctor-area">
@@ -1661,8 +1916,8 @@ body {
       </div>
       <div class="hero-doctor-text">
         <strong>院長 森川 康司</strong>
-        マウスピース矯正 累計<strong>700症例</strong>｜年間150症例<br>
-        <span class="badge-inline">🏆 ダイヤモンドプロバイダー｜全国わずか1%</span>
+        累計<strong>700症例</strong>——あなたと似た歯並びを、すでに何十人も治療済み<br>
+        <span class="badge-inline">🏆 ダイヤモンドプロバイダー｜八尾で唯一の認定医</span>
       </div>
     </div>
 
@@ -1705,15 +1960,15 @@ body {
     <div class="numbers-grid">
       <div class="num-item aos">
         <div class="num-value" data-count="700">700<span class="suffix">症例+</span></div>
-        <div class="num-label">累計マウスピース<br>矯正症例数</div>
+        <div class="num-label">似た歯並びの経験が<br>必ず見つかる症例数</div>
       </div>
       <div class="num-item aos">
         <div class="num-value">150<span class="suffix">症例/年</span></div>
-        <div class="num-label">年間の<br>治療実績</div>
+        <div class="num-label">今も毎月経験を<br>積み続けている証拠</div>
       </div>
       <div class="num-item aos">
         <div class="num-value">98<span class="suffix">%</span></div>
-        <div class="num-label">患者様<br>満足度</div>
+        <div class="num-label">「経験で選んでよかった」<br>患者様満足度</div>
       </div>
       <div class="num-item aos">
         <div class="num-value">365<span class="suffix">日</span></div>
@@ -1723,49 +1978,148 @@ body {
   </div>
 </section>
 
-<!-- ===== PROBLEMS ===== -->
-<section class="problems">
+<!-- ===== DOCTOR (院長紹介) ===== -->
+<section class="doctor">
   <div class="container">
-    <div class="problems-title-area aos">
-      <span class="section-tag">😟 PROBLEM</span>
-      <h2 class="section-heading">「やりたいけど、踏み出せない」<br>こんな理由で<span class="coral">諦めて</span>いませんか？</h2>
+    <div class="doctor-header aos">
+      <span class="section-tag">👨‍⚕️ DOCTOR</span>
+      <h2 class="section-heading"><span class="accent">八尾で唯一</span>の認定医——<br>森川院長が、あなたの治療を担当します</h2>
     </div>
 
-    <div class="problem-cards">
-      <div class="p-card aos">
-        <div class="p-card-icon">😰</div>
-        <p class="p-card-text"><strong>バレるのが嫌。</strong><br>透明マウスピースでも、歯に貼る白い突起の凹凸が気になる…</p>
-      </div>
-      <div class="p-card aos">
-        <div class="p-card-icon">😖</div>
-        <p class="p-card-text"><strong>痛みが怖い。</strong><br>ギュッと締めつけられる痛みに、何ヶ月も耐えられる自信がない…</p>
-      </div>
-      <div class="p-card aos">
-        <div class="p-card-icon">😥</div>
-        <p class="p-card-text"><strong>本当にキレイになる？</strong><br>お金も時間もかけて、期待した結果にならなかったら…と不安</p>
-      </div>
-      <div class="p-card aos">
-        <div class="p-card-icon">🏃‍♀️</div>
-        <p class="p-card-text"><strong>通うのが面倒。</strong><br>仕事や家事の合間に、もっと気軽に行ける場所がいい…</p>
-      </div>
-    </div>
+    <div class="doctor-card aos">
+      <div class="doctor-img-area">
+        <div class="doctor-img-wrap">
+          <svg viewBox="0 0 440 590" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="docBg" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#E8F8F5"/><stop offset="100%" stop-color="#D4EEE8"/></linearGradient>
+            </defs>
+            <rect width="440" height="590" fill="url(#docBg)" rx="16"/>
+            <rect x="120" y="340" width="200" height="250" rx="20" fill="#FFFFFF"/>
+            <rect x="180" y="360" width="80" height="20" rx="4" fill="#2EC4B6" opacity="0.6"/>
+            <circle cx="220" cy="240" r="80" fill="#F4D5B8"/>
+            <ellipse cx="220" cy="260" rx="28" ry="22" fill="#F0C8A0"/>
+            <circle cx="195" cy="230" r="6" fill="#333"/>
+            <circle cx="245" cy="230" r="6" fill="#333"/>
+            <circle cx="197" cy="228" r="2" fill="#fff"/>
+            <circle cx="247" cy="228" r="2" fill="#fff"/>
+            <path d="M200 255 Q220 275 240 255" stroke="#333" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M140 210 Q160 140 220 130 Q280 140 300 210" fill="#2D3436"/>
+            <path d="M180 350 Q170 400 190 420" stroke="#2EC4B6" fill="none" stroke-width="3"/>
+            <circle cx="190" cy="425" r="8" fill="#2EC4B6"/>
+            <rect x="155" y="510" width="130" height="36" rx="8" fill="#2EC4B6" opacity="0.15"/>
+            <text x="220" y="534" text-anchor="middle" font-size="14" fill="#2EC4B6" font-weight="bold" font-family="sans-serif">Dr. Morikawa</text>
+          </svg>
+        </div>
 
-    <div class="resolve-box aos">
-      <p>そのすべてを解決するために生まれたのが<br>
-      <span class="method-name">「もりかわ式マウスピース矯正」</span>です！</p>
+        <!-- ダイヤモンドプロバイダーの盾画像をここに差し替え -->
+        <div class="doctor-shield">
+          <div style="background:linear-gradient(135deg,#FFF9E6,#FFE4A0); border-radius:12px; padding:20px; text-align:center; aspect-ratio:4/3; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+            <div style="font-size:2.5rem;">🏆</div>
+            <p style="font-size:0.85rem; font-weight:700; color:#8B6914;">ダイヤモンドプロバイダーの盾画像をここに掲載</p>
+            <p style="font-size:0.7rem; color:#B8960B;">※実物の盾の写真に差し替え</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="doctor-detail">
+        <h3>森川 康司</h3>
+        <p class="name-en">Morikawa Koji</p>
+
+        <div class="doctor-badge-row">
+          <span class="doc-badge gold">🏆 ダイヤモンドプロバイダー</span>
+          <span class="doc-badge mint">累計700症例</span>
+        </div>
+
+        <p class="doctor-stat">
+          累計 <em>700症例</em>・年間 <em>150症例以上</em>。インビザライン社の<em>ダイヤモンドプロバイダー認定</em>を取得しています。
+        </p>
+
+        <div class="doctor-msg">
+          マウスピース矯正は、同じ装置を使っても「医師の経験」で結果が大きく変わる治療です。<br><br>
+          700人の患者さんを治療してきたからこそ、あなたの歯並びを見た瞬間に「似たケース」が頭に浮かびます。どこが動きやすく、どこに時間がかかるか。どんな仕上がりが目指せるか。<strong>この"引き出しの多さ"が、予測精度と仕上がりの美しさを支えています。</strong><br><br>
+          さらに私は、歯並びだけでなく、噛み合わせが原因で起こる偏頭痛や肩こり、ほうれい線まで見据えた治療設計を行っています。<br><br>
+          「この先生なら大丈夫」——そう思っていただける治療を、お約束します。
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== ABOUT MOUTHPIECE (マウスピース矯正とは？) ===== -->
+<!-- ===== PATIENT GALLERY (患者様との写真) ===== -->
+<section class="patient-gallery">
+  <div class="container">
+    <div class="aos" style="text-align:center;">
+      <span class="section-tag">📸 GALLERY</span>
+      <h2 class="section-heading">たくさんの患者様の<br><span class="accent">笑顔を支えています</span></h2>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 1</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 2</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 3</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 4</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 5</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 6</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 7</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 8</span></div>
+      </div>
+      <div class="gallery-item aos">
+        <div class="gallery-placeholder"><span class="ph-icon">📷</span><span>患者様との写真 9</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CAMPAIGN CTA 1 ===== -->
+<section class="mid-cta">
+  <div class="container">
+    <div class="mid-cta-box aos">
+      <span class="campaign-ribbon">🎉 リニューアル記念キャンペーン</span>
+      <div class="mid-cta-heading">八尾にお住まいの方限定——<br><span style="color:var(--mint)">先着15名様</span>、マウスピース矯正が<span style="color:var(--coral)">80万円</span></div>
+      <p class="mid-cta-sub">月々 <strong>¥9,400〜</strong> で始められます｜定員になり次第終了</p>
+
+      <div class="mid-cta-badges">
+        <span class="mid-cta-badge">🕐 所要30分</span>
+        <span class="mid-cta-badge">💰 相談は無料</span>
+        <span class="mid-cta-badge">🤝 勧誘なし</span>
+      </div>
+
+      <a href="#" class="cta-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで無料相談を予約する
+      </a>
+      <div class="cta-notes" style="margin-top:12px;">
+        <span>相談だけでもOK</span>
+        <span>24時間受付</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT (もりかわ式マウスピース矯正とは) ===== -->
 <section class="about-mouthpiece">
   <div class="container">
     <div class="about-header aos">
       <span class="section-tag">🦷 ABOUT</span>
-      <h2 class="section-heading">そもそも<span class="accent">マウスピース矯正</span>って<br>ワイヤー矯正と何が違うの？</h2>
+      <h2 class="section-heading"><span class="accent">もりかわ式マウスピース矯正</span>とは</h2>
     </div>
 
-    <p class="about-lead aos">マウスピース矯正は、透明なマウスピースを段階的に交換しながら歯を動かす最新の矯正治療。従来のワイヤー矯正とは大きく異なるメリットがあります。</p>
+    <p class="about-lead aos">透明なマウスピースを段階的に交換しながら歯を動かす矯正治療。ワイヤー矯正と違い、目立たず・痛みが少なく・取り外せるのが特長です。</p>
 
     <div class="compare-cards aos">
       <div class="compare-card old-way">
@@ -1782,9 +2136,9 @@ body {
       <div class="compare-vs">VS</div>
       <div class="compare-card new-way">
         <div class="compare-card-icon">✨</div>
-        <h4>マウスピース矯正</h4>
+        <h4>もりかわ式マウスピース矯正</h4>
         <ul class="compare-list">
-          <li>透明で"つけてる"と気づかれにくい</li>
+          <li>透明で周りに気づかれにくい</li>
           <li>取り外しOK！いつもどおりの歯磨き</li>
           <li>形状記憶素材でやさしく動かす</li>
           <li>食事のとき外せるから制限ナシ</li>
@@ -1794,208 +2148,22 @@ body {
     </div>
 
     <div class="about-bottom-note aos">
-      💡 さらに「もりかわ式」では、<strong>累計700症例の経験</strong>を活かした精密な治療設計で、<br>マウスピース矯正のメリットを最大限に引き出します。
+      💡 もりかわ式は、<strong>累計700症例の治療データをもとに、あなた専用の治療計画を設計</strong>します。<br>同じマウスピース矯正でも、医師の経験で仕上がりは大きく変わります。
     </div>
   </div>
 </section>
 
-<!-- ===== STRENGTHS ===== -->
-<section class="strengths">
-  <div class="blob blob"></div>
-  <div class="container">
-    <div class="strengths-header aos">
-      <span class="section-tag">💪 STRENGTHS</span>
-      <h2 class="section-heading">なぜ<span class="accent">「もりかわ式」</span>は<br>選ばれるのか？</h2>
-    </div>
-
-    <div class="s-card aos">
-      <span class="s-card-num">STRENGTH 01</span>
-      <h3 class="s-card-title">🏆 累計700症例の実績——<br>経験に裏打ちされた"精密設計"</h3>
-      <p class="s-card-body">年間150症例・月間15症例を手がける森川院長が、一人ひとりの骨格・歯並び・ゴールに合わせて治療計画を設計。<strong>豊富な症例データの蓄積が、高い精度と仕上がりの美しさを支えています。</strong></p>
-      <div class="testi-box">
-        <div class="testi-avatar">
-          <svg viewBox="0 0 88 88"><circle cx="44" cy="44" r="44" fill="#FFE4E1"/><circle cx="44" cy="36" r="14" fill="#F4C2A1"/><ellipse cx="44" cy="70" rx="22" ry="16" fill="#FF9A9A"/><circle cx="39" cy="34" r="1.5" fill="#333"/><circle cx="49" cy="34" r="1.5" fill="#333"/><path d="M40 39 Q44 42 48 39" stroke="#333" fill="none" stroke-width="1.2" stroke-linecap="round"/><path d="M32 24 Q44 18 56 24" fill="#2D3436"/></svg>
-        </div>
-        <div class="testi-content">
-          症例数の多さが決め手でした。先生のシミュレーションどおりの仕上がりで大満足です！
-          <div class="attr">— 30代・女性・接客業</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="s-card aos">
-      <span class="s-card-num">STRENGTH 02</span>
-      <h3 class="s-card-title">😌 痛みを最小限に——<br>従来の約1/9の力で、やさしく動かす</h3>
-      <p class="s-card-body">最新の「形状記憶素材」が体温（37℃）に反応してじんわりフィット。<strong>約1/9の力</strong>で歯を移動させるので、装着初日の"締めつけ感"が格段に軽減されています。</p>
-    </div>
-
-    <div class="s-card aos">
-      <span class="s-card-num">STRENGTH 03</span>
-      <h3 class="s-card-title">📊 700症例のデータが生む——<br>"あなた専用"の治療シミュレーション</h3>
-      <p class="s-card-body">過去700症例の膨大な治療データを活かし、「あなたと似た歯並びの方がどう変わったか」を具体的にご提示。<strong>ゴールが見えるから、安心して治療をスタートできます。</strong></p>
-      <table class="s-table">
-        <thead>
-          <tr><th></th><th>一般的な歯科</th><th>もりかわ歯科</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>矯正の症例数</td><td class="old">年間 数十症例</td><td class="new">年間150症例+</td></tr>
-          <tr><td>治療計画</td><td class="old">テンプレート的</td><td class="new">個別カスタム設計</td></tr>
-          <tr><td>仕上がり予測</td><td class="old">口頭説明のみ</td><td class="new">3Dシミュレーション</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="s-card aos">
-      <span class="s-card-num">STRENGTH 04</span>
-      <h3 class="s-card-title">🛡️ 難症例にも対応——<br>「他院で断られた」方もご相談ください</h3>
-      <p class="s-card-body">累計700症例の中には、出っ歯・受け口・開咬・叢生など多様な難症例も含まれます。<strong>豊富な経験があるからこそ、他院で断られたケースにも最適な治療プランをご提案できます。</strong></p>
-    </div>
-  </div>
-</section>
-
-<!-- ===== CONCERN (お悩み別ガイド) ===== -->
-<section class="concern">
-  <div class="container">
-    <div class="concern-header aos">
-      <span class="section-tag">🔍 YOUR CONCERN</span>
-      <h2 class="section-heading">あなたの<span class="coral">お悩み</span>、<br>もりかわ式で解決できます</h2>
-    </div>
-
-    <div class="concern-grid">
-      <div class="concern-card aos">
-        <div class="concern-icon">😬</div>
-        <h4>出っ歯</h4>
-        <p>前歯が前方に突出しているタイプ。横顔のEラインも考慮した治療設計を行います。</p>
-        <span class="concern-tag">対応可能</span>
-      </div>
-      <div class="concern-card aos">
-        <div class="concern-icon">😖</div>
-        <h4>ガタガタ（叢生）</h4>
-        <p>歯が重なり合って生えている状態。段階的なマウスピース交換で整えます。</p>
-        <span class="concern-tag">対応可能</span>
-      </div>
-      <div class="concern-card aos">
-        <div class="concern-icon">😟</div>
-        <h4>すきっ歯</h4>
-        <p>歯と歯の間に隙間がある状態。比較的短期間で改善が見込めるケースも多いです。</p>
-        <span class="concern-tag">対応可能</span>
-      </div>
-      <div class="concern-card aos">
-        <div class="concern-icon">😣</div>
-        <h4>受け口</h4>
-        <p>下の歯が上の歯より前に出ている状態。噛み合わせの根本から改善を目指します。</p>
-        <span class="concern-tag">対応可能</span>
-      </div>
-      <div class="concern-card aos">
-        <div class="concern-icon">🫤</div>
-        <h4>口ゴボ</h4>
-        <p>口元が前方に突出している状態。歯並びと横顔のバランスを同時に整えます。</p>
-        <span class="concern-tag">対応可能</span>
-      </div>
-      <div class="concern-card aos">
-        <div class="concern-icon">😮</div>
-        <h4>開咬（オープンバイト）</h4>
-        <p>奥歯を噛んでも前歯が閉じない状態。食事や発音の改善にもつながります。</p>
-        <span class="concern-tag">対応可能</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== DOCTOR ===== -->
-<section class="doctor">
-  <div class="container">
-    <div class="doctor-header aos">
-      <span class="section-tag">👨‍⚕️ DOCTOR</span>
-      <h2 class="section-heading">八尾で唯一——<br>全国わずか<span class="accent">1%</span>の認定医</h2>
-    </div>
-
-    <div class="doctor-card aos">
-      <div class="doctor-img-area">
-        <div class="doctor-img-wrap">
-          <svg viewBox="0 0 440 590" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="docBg" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0%" stop-color="#E8F8F5"/><stop offset="100%" stop-color="#D4EEE8"/></linearGradient>
-            </defs>
-            <rect width="440" height="590" fill="url(#docBg)" rx="16"/>
-            <!-- Body -->
-            <rect x="120" y="340" width="200" height="250" rx="20" fill="#FFFFFF"/>
-            <rect x="180" y="360" width="80" height="20" rx="4" fill="#2EC4B6" opacity="0.6"/>
-            <!-- Head -->
-            <circle cx="220" cy="240" r="80" fill="#F4D5B8"/>
-            <ellipse cx="220" cy="260" rx="28" ry="22" fill="#F0C8A0"/>
-            <!-- Eyes -->
-            <circle cx="195" cy="230" r="6" fill="#333"/>
-            <circle cx="245" cy="230" r="6" fill="#333"/>
-            <circle cx="197" cy="228" r="2" fill="#fff"/>
-            <circle cx="247" cy="228" r="2" fill="#fff"/>
-            <!-- Smile -->
-            <path d="M200 255 Q220 275 240 255" stroke="#333" fill="none" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Hair -->
-            <path d="M140 210 Q160 140 220 130 Q280 140 300 210" fill="#2D3436"/>
-            <!-- Stethoscope -->
-            <path d="M180 350 Q170 400 190 420" stroke="#2EC4B6" fill="none" stroke-width="3"/>
-            <circle cx="190" cy="425" r="8" fill="#2EC4B6"/>
-            <!-- Name tag -->
-            <rect x="155" y="510" width="130" height="36" rx="8" fill="#2EC4B6" opacity="0.15"/>
-            <text x="220" y="534" text-anchor="middle" font-size="14" fill="#2EC4B6" font-weight="bold" font-family="sans-serif">Dr. Morikawa</text>
-          </svg>
-        </div>
-
-        <div class="doctor-shield">
-          <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="shieldBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF9E6"/><stop offset="100%" stop-color="#FFE4A0"/></linearGradient>
-            </defs>
-            <rect width="320" height="240" fill="url(#shieldBg)" rx="12"/>
-            <!-- Shield shape -->
-            <path d="M160 40 L220 65 L220 130 Q220 175 160 200 Q100 175 100 130 L100 65 Z" fill="#FFD93D" opacity="0.3" stroke="#C9A96E" stroke-width="2"/>
-            <path d="M160 55 L210 75 L210 125 Q210 165 160 185 Q110 165 110 125 L110 75 Z" fill="#FFD93D" opacity="0.5"/>
-            <!-- Diamond icon -->
-            <polygon points="160,80 175,110 160,135 145,110" fill="#C9A96E"/>
-            <polygon points="160,80 175,110 160,100" fill="#B8860B" opacity="0.3"/>
-            <!-- Text -->
-            <text x="160" y="218" text-anchor="middle" font-size="11" fill="#8B6914" font-weight="bold" font-family="sans-serif">DIAMOND PROVIDER</text>
-          </svg>
-        </div>
-      </div>
-
-      <div class="doctor-detail">
-        <h3>森川 康司</h3>
-        <p class="name-en">Morikawa Koji</p>
-
-        <div class="doctor-badge-row">
-          <span class="doc-badge gold">🏆 ダイヤモンドプロバイダー</span>
-          <span class="doc-badge mint">累計700症例</span>
-        </div>
-
-        <p class="doctor-stat">
-          累計 <em>700症例</em>・年間 <em>150症例以上</em> の実績 — 全国の歯科医師のうち <em>わずか1%</em> しか到達できない水準です。
-        </p>
-
-        <div class="doctor-msg">
-          私のゴールは、"歯を綺麗に並べること"だけではありません。<br><br>
-          噛み合わせが原因で起こる偏頭痛や肩こり、顎まわりのニキビ、ほうれい線——こうした不調まで見据えた"トータルな健康と美しさ"を一人ひとりに設計しています。<br><br>
-          八尾の皆様が、自信に満ちた笑顔でミライを歩めるよう、全力でサポートさせていただきます。
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== MID CTA (中間CTA) ===== -->
+<!-- ===== CAMPAIGN CTA 2 ===== -->
 <section class="mid-cta">
   <div class="container">
     <div class="mid-cta-box aos">
-      <div class="mid-cta-heading">まずは<span style="color:var(--mint)">無料相談</span>で<br>あなたの歯並びを診てみませんか？</div>
-      <p class="mid-cta-sub">3Dシミュレーションで「治療後のイメージ」をその場でお見せします。</p>
-
-      <div class="mid-cta-badges">
-        <span class="mid-cta-badge">🕐 所要30分</span>
-        <span class="mid-cta-badge">💰 費用0円</span>
-        <span class="mid-cta-badge">🤝 勧誘なし</span>
+      <div class="mid-cta-heading">あなたの歯並びと似た症例、<br><span style="color:var(--mint)">無料相談</span>でお見せします</div>
+      <p class="mid-cta-sub">700症例の経験をもとに、3Dシミュレーションで「あなたの治療後」を具体的にお見せします。</p>
+      <div style="text-align:center; margin: 12px 0;">
+        <span style="text-decoration:line-through; color:var(--text-light); font-size:0.88rem;">通常 88万円</span>
+        → <strong style="color:var(--coral); font-size:1.3rem;">80万円（税込）</strong>
+        <span style="font-size:0.8rem; color:var(--text-sub);">｜先着15名様限定</span>
       </div>
-
       <a href="#" class="cta-btn">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
         LINEで無料相談を予約する
@@ -2008,16 +2176,56 @@ body {
   </div>
 </section>
 
-<!-- ===== CASES ===== -->
+<!-- ===== CASES (もりかわ式マウスピース矯正の症例) ===== -->
 <section class="cases">
   <div class="container">
     <div class="cases-header aos">
       <span class="section-tag">📸 CASES</span>
-      <h2 class="section-heading">実際の<span class="accent">症例</span>をご覧ください</h2>
+      <h2 class="section-heading"><span class="accent">もりかわ式マウスピース矯正</span>の<br>症例紹介</h2>
     </div>
 
+    <!-- お悩み別ガイド -->
+    <div class="concern-grid" style="margin-bottom:40px;">
+      <div class="concern-card aos">
+        <div class="concern-icon">😬</div>
+        <h4>出っ歯</h4>
+        <p>700症例中でも特に多いご相談。Eラインまで考慮した設計を、豊富な経験をもとに行います。</p>
+        <span class="concern-tag">治療実績多数</span>
+      </div>
+      <div class="concern-card aos">
+        <div class="concern-icon">😖</div>
+        <h4>ガタガタ（叢生）</h4>
+        <p>重なり具合は一人ひとり違います。数多くのパターンを経験しているから、最適な動かし方がわかります。</p>
+        <span class="concern-tag">治療実績多数</span>
+      </div>
+      <div class="concern-card aos">
+        <div class="concern-icon">😟</div>
+        <h4>すきっ歯</h4>
+        <p>比較的短期で改善できるケースも。これまでの治療データから、期間の目安も具体的にお伝えできます。</p>
+        <span class="concern-tag">治療実績多数</span>
+      </div>
+      <div class="concern-card aos">
+        <div class="concern-icon">😣</div>
+        <h4>受け口</h4>
+        <p>「マウスピースでは難しい」と言われがちな症例。経験豊富な森川院長だから対応できるケースがあります。</p>
+        <span class="concern-tag">難症例も対応</span>
+      </div>
+      <div class="concern-card aos">
+        <div class="concern-icon">🫤</div>
+        <h4>口ゴボ</h4>
+        <p>見た目の印象を大きく変える治療。横顔のバランスまで、過去の症例データをもとに設計します。</p>
+        <span class="concern-tag">治療実績多数</span>
+      </div>
+      <div class="concern-card aos">
+        <div class="concern-icon">😮</div>
+        <h4>開咬（オープンバイト）</h4>
+        <p>他院で断られることの多い難症例。もりかわ歯科では複数の治療完了実績があります。</p>
+        <span class="concern-tag">難症例も対応</span>
+      </div>
+    </div>
+
+    <!-- Before/After -->
     <div class="case-cards">
-      <!-- Case 1 -->
       <div class="case-card aos">
         <div class="case-photos">
           <div class="case-ph">
@@ -2034,7 +2242,6 @@ body {
         </div>
       </div>
 
-      <!-- Case 2 -->
       <div class="case-card aos">
         <div class="case-photos">
           <div class="case-ph">
@@ -2051,7 +2258,6 @@ body {
         </div>
       </div>
 
-      <!-- Case 3 -->
       <div class="case-card aos">
         <div class="case-photos">
           <div class="case-ph">
@@ -2073,90 +2279,85 @@ body {
   </div>
 </section>
 
-<!-- ===== REVIEWS (患者様の声) ===== -->
-<section class="reviews">
+<!-- ===== CAMPAIGN CTA 3 ===== -->
+<section class="mid-cta">
   <div class="container">
-    <div class="reviews-header aos">
-      <span class="section-tag">💬 REVIEWS</span>
-      <h2 class="section-heading">実際に治療された<br><span class="accent">患者様の声</span></h2>
-    </div>
-
-    <div class="reviews-list">
-      <div class="review-card aos">
-        <div class="review-top">
-          <div class="review-avatar">
-            <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#FFE4E1"/><circle cx="48" cy="38" r="16" fill="#F4C2A1"/><ellipse cx="48" cy="72" rx="24" ry="18" fill="#FF9A9A"/><circle cx="42" cy="36" r="2" fill="#333"/><circle cx="54" cy="36" r="2" fill="#333"/><path d="M43 42 Q48 46 53 42" stroke="#333" fill="none" stroke-width="1.5" stroke-linecap="round"/><path d="M34 26 Q48 20 62 26" fill="#2D3436"/></svg>
-          </div>
-          <div class="review-info">
-            <div class="review-name">Y.K さん</div>
-            <div class="review-meta">20代・女性・会社員｜出っ歯</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <div class="review-text">ずっと出っ歯がコンプレックスで、でもワイヤーは嫌で…。マウスピースなら目立たないと聞いて、<strong>症例数の多い森川先生</strong>を選びました。治療中も「本当につけてるの？」と友達に驚かれるほど自然で、今はEラインもきれいになって毎日鏡を見るのが楽しいです！</div>
+    <div class="mid-cta-box aos">
+      <div class="mid-cta-heading">先着15名様限定——<br><span style="color:var(--coral)">80万円</span>キャンペーンは<br>定員になり次第終了です</div>
+      <div class="hero-counter" style="justify-content:center; margin:12px 0;">
+        <span class="live-dot"></span>
+        <span>残り あと</span>
+        <span class="num">4</span>
+        <span>名様</span>
       </div>
-
-      <div class="review-card aos">
-        <div class="review-top">
-          <div class="review-avatar">
-            <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#E8F0FF"/><circle cx="48" cy="38" r="16" fill="#D4A574"/><ellipse cx="48" cy="72" rx="24" ry="18" fill="#A8C6EF"/><circle cx="42" cy="36" r="2" fill="#333"/><circle cx="54" cy="36" r="2" fill="#333"/><path d="M43 42 Q48 45 53 42" stroke="#333" fill="none" stroke-width="1.5" stroke-linecap="round"/><rect x="36" y="24" width="24" height="12" rx="3" fill="#2D3436"/></svg>
-          </div>
-          <div class="review-info">
-            <div class="review-name">T.M さん</div>
-            <div class="review-meta">30代・男性・営業職｜ガタガタ</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <div class="review-text">営業職なので見た目が重要。<strong>透明で目立たない</strong>のが決め手でした。治療中もお客様に気づかれることはなく、歯並びがきれいになってからは商談の自信も増しました。駅直結で仕事帰りに通えたのも助かりました。</div>
-      </div>
-
-      <div class="review-card aos">
-        <div class="review-top">
-          <div class="review-avatar">
-            <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#FFF5E6"/><circle cx="48" cy="38" r="16" fill="#F4C2A1"/><ellipse cx="48" cy="72" rx="24" ry="18" fill="#FFD093"/><circle cx="42" cy="36" r="2" fill="#333"/><circle cx="54" cy="36" r="2" fill="#333"/><path d="M43 42 Q48 46 53 42" stroke="#333" fill="none" stroke-width="1.5" stroke-linecap="round"/><path d="M32 28 Q48 18 64 28" fill="#2D3436"/></svg>
-          </div>
-          <div class="review-info">
-            <div class="review-name">S.A さん</div>
-            <div class="review-meta">40代・女性・主婦｜すきっ歯</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <div class="review-text">子育て中で時間がなかったのですが、<strong>キッズスペース完備</strong>で子連れOKだったのでストレスなく通えました。すきっ歯が治って写真で笑えるようになり、ママ友にも「何か変わった？」と言われます。先生の説明もとても丁寧でした。</div>
-      </div>
-
-      <div class="review-card aos">
-        <div class="review-top">
-          <div class="review-avatar">
-            <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#F0F0FF"/><circle cx="48" cy="38" r="16" fill="#D4A574"/><ellipse cx="48" cy="72" rx="24" ry="18" fill="#C4B3FF"/><circle cx="42" cy="36" r="2" fill="#333"/><circle cx="54" cy="36" r="2" fill="#333"/><path d="M43 42 Q48 45 53 42" stroke="#333" fill="none" stroke-width="1.5" stroke-linecap="round"/><rect x="34" y="24" width="28" height="12" rx="4" fill="#2D3436"/></svg>
-          </div>
-          <div class="review-info">
-            <div class="review-name">K.H さん</div>
-            <div class="review-meta">20代・男性・学生｜受け口</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★☆</div>
-        <div class="review-text">他院で「ワイヤーじゃないと無理」と言われた受け口を、<strong>森川先生はマウスピースで治療</strong>してくれました。3Dシミュレーションで治療後の顔を見せてもらえたので、安心して始められました。横顔が見違えるように変わりました。</div>
-      </div>
-
-      <div class="review-card aos">
-        <div class="review-top">
-          <div class="review-avatar">
-            <svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#E8F8F5"/><circle cx="48" cy="38" r="16" fill="#F4C2A1"/><ellipse cx="48" cy="72" rx="24" ry="18" fill="#A8E6CF"/><circle cx="42" cy="36" r="2" fill="#333"/><circle cx="54" cy="36" r="2" fill="#333"/><path d="M43 42 Q48 46 53 42" stroke="#333" fill="none" stroke-width="1.5" stroke-linecap="round"/><path d="M34 26 Q48 20 62 26" fill="#2D3436"/></svg>
-          </div>
-          <div class="review-info">
-            <div class="review-name">M.T さん</div>
-            <div class="review-meta">30代・女性・接客業｜口ゴボ</div>
-          </div>
-        </div>
-        <div class="review-stars">★★★★★</div>
-        <div class="review-text">口ゴボが気になって笑うときいつも口元を隠していました。<strong>先生に「治りますよ」と言われた瞬間</strong>、本当にうれしかったです。痛みも想像より全然少なくて、治療後は堂々と笑えるようになりました！</div>
+      <a href="#" class="cta-btn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで無料相談を予約する
+      </a>
+      <div class="cta-notes" style="margin-top:12px;">
+        <span>相談だけでもOK</span>
+        <span>24時間受付</span>
+        <span>無理な勧誘なし</span>
       </div>
     </div>
+  </div>
+</section>
 
-    <div class="reviews-summary aos">
-      <div class="reviews-summary-stars">★★★★★</div>
-      <div class="reviews-summary-score">4.8</div>
-      <div class="reviews-summary-text">Google口コミ 総合評価（2026年3月時点）</div>
+<!-- ===== MERITS (もりかわ式マウスピース矯正のメリット) ===== -->
+<section class="strengths">
+  <div class="blob blob"></div>
+  <div class="container">
+    <div class="strengths-header aos">
+      <span class="section-tag">✨ MERITS</span>
+      <h2 class="section-heading"><span class="accent">もりかわ式マウスピース矯正</span>の<br>メリット</h2>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">MERIT 01</span>
+      <h3 class="s-card-title">🏆 累計700症例——<br>経験に基づく精密な治療設計</h3>
+      <p class="s-card-body">年間150症例を手がける森川院長は、あなたの歯並びを見た瞬間に「似たケースを何十人も治療してきた経験」から最適なゴールを設計します。<strong>経験の数＝予測の精度。だから「こんなはずじゃなかった」が起きにくいのです。</strong></p>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">MERIT 02</span>
+      <h3 class="s-card-title">📊 治療前に3Dで「ゴール」が見える</h3>
+      <p class="s-card-body">iTero 5Dで治療後の歯並びをシミュレーション。700通りの治療経験の中から「あなたと似た歯並びの方が、どう変わったか」を具体的にお見せします。<strong>ゴールが見えるから、納得して治療を始められます。</strong></p>
+
+      <!-- 3Dシミュレーション動画 -->
+      <div style="margin:20px 0; border-radius:16px; overflow:hidden; background:#E8F8F5; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:8px;">
+        <div style="font-size:2.5rem;">🎬</div>
+        <p style="font-size:0.85rem; font-weight:700; color:var(--mint);">実際の3Dシミュレーション動画をここに掲載</p>
+        <p style="font-size:0.75rem; color:var(--text-sub);">※歯が動いていく様子がわかる動画を埋め込み</p>
+      </div>
+
+      <table class="s-table">
+        <thead>
+          <tr><th></th><th>経験の少ない医院</th><th>もりかわ歯科</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>あなたと似た症例の経験</td><td class="old">数件〜十数件</td><td class="new">数十件以上</td></tr>
+          <tr><td>治療計画の根拠</td><td class="old">教科書ベース</td><td class="new">実際の治療データベース</td></tr>
+          <tr><td>仕上がり予測の精度</td><td class="old">「だいたいこうなります」</td><td class="new">3Dで具体的に可視化</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">MERIT 03</span>
+      <h3 class="s-card-title">😌 痛みが少ない——<br>700症例分の「引き出し」でフォロー</h3>
+      <p class="s-card-body">最新の形状記憶素材（従来の約1/9の力）に加え、<strong>700人の患者さんから得た「痛みが出やすいタイミング」「楽になる対処法」の知見</strong>を惜しみなくお伝えします。経験豊富な医師だからこそ、痛みが出る前にフォローできます。</p>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">MERIT 04</span>
+      <h3 class="s-card-title">📍 近鉄八尾駅直結・365日年中無休</h3>
+      <p class="s-card-body">アリオ＆リノアス内で雨の日も濡れずに通院。土日祝も診療しているから、忙しい方でも無理なく続けられます。<strong>駐車場3時間無料、キッズスペース完備でお子様連れも安心です。</strong></p>
+    </div>
+
+    <div class="s-card aos">
+      <span class="s-card-num">MERIT 05</span>
+      <h3 class="s-card-title">🛡️ 他院で断られた難症例にも対応</h3>
+      <p class="s-card-body">出っ歯・受け口・開咬・叢生——難しい症例ほど、治療経験がものを言います。他院で断られた患者さんの多くが、もりかわ歯科で治療を完了されています。<strong>「難しい」と言われた方こそ、一度ご相談ください。</strong></p>
     </div>
   </div>
 </section>
@@ -2166,7 +2367,7 @@ body {
   <div class="container">
     <div class="equip-header aos">
       <span class="section-tag">🔬 EQUIPMENT</span>
-      <h2 class="section-heading">「もりかわ式」を支える<br><span class="accent">世界基準</span>のデジタル設備</h2>
+      <h2 class="section-heading">経験 × 最新設備——<br><span class="accent">だから予測精度が違う</span></h2>
     </div>
 
     <div class="equip-cards">
@@ -2174,21 +2375,21 @@ body {
         <div class="eq-icon">📷</div>
         <div class="eq-body">
           <h4>3Dスキャナー「iTero 5D」</h4>
-          <p>粘土の型取り不要。光で数分スキャンするだけで、治療後の歯並びをその場で3Dシミュレーション。近赤外線技術で初期虫歯の早期発見にも対応。</p>
+          <p>光で数分スキャンするだけで、あなたの治療後の歯並びを3Dで再現。700症例の経験がある森川院長が設計するから、このシミュレーションの精度が違います。</p>
         </div>
       </div>
       <div class="eq-card aos">
         <div class="eq-icon">🦴</div>
         <div class="eq-body">
           <h4>矯正専用レントゲン「セファロ」</h4>
-          <p>骨格をミリ単位で分析し、「横顔の美しさ（Eライン）」まで考慮した治療ゴールを設計。噛み合わせの根本から計画を立てます。</p>
+          <p>骨格をミリ単位で分析。数多くの症例で骨格データを読み込んできた経験があるから、Eラインや噛み合わせまで見据えた精密な治療ゴールを設計できます。</p>
         </div>
       </div>
       <div class="eq-card aos">
         <div class="eq-icon">💻</div>
         <div class="eq-body">
-          <h4>AI治療シミュレーションシステム</h4>
-          <p>700症例の治療データを活かし、治療前に仕上がりイメージを3Dで可視化。ゴールを共有してから治療をスタートします。</p>
+          <h4>治療シミュレーションシステム</h4>
+          <p>設備はあくまで「道具」。同じ道具でも使う医師の経験値で結果は変わります。豊富な治療データに基づく森川院長の判断力が、シミュレーションの信頼性を支えています。</p>
         </div>
       </div>
     </div>
@@ -2200,7 +2401,7 @@ body {
   <div class="container">
     <div class="access-header aos">
       <span class="section-tag">📍 ACCESS</span>
-      <h2 class="section-heading">「続けられるか不安」を<br><span class="accent">ゼロ</span>にする環境です</h2>
+      <h2 class="section-heading"><span class="accent">もりかわ式</span>は、通いやすさも<br>妥協しません</h2>
     </div>
 
     <div class="access-grid">
@@ -2273,6 +2474,119 @@ body {
   </div>
 </section>
 
+<!-- ===== DENTAL LOAN SIMULATION (分割払いシミュレーション) ===== -->
+<section class="loan-sim">
+  <div class="container">
+    <div class="loan-sim-card aos">
+      <span class="section-tag">💳 SIMULATION</span>
+      <h2 class="section-heading">デンタルローン<br><span class="accent">分割払い</span>シミュレーション</h2>
+      <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:8px;">キャンペーン価格 80万円（税込）の場合</p>
+
+      <table class="loan-table">
+        <thead>
+          <tr>
+            <th>分割回数</th>
+            <th>月々のお支払い</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12回</td>
+            <td>約 ¥68,800</td>
+          </tr>
+          <tr>
+            <td>24回</td>
+            <td>約 ¥35,600</td>
+          </tr>
+          <tr>
+            <td>36回</td>
+            <td>約 ¥24,500</td>
+          </tr>
+          <tr>
+            <td>48回</td>
+            <td>約 ¥19,000</td>
+          </tr>
+          <tr>
+            <td>60回</td>
+            <td>約 ¥15,700</td>
+          </tr>
+          <tr class="recommend">
+            <td>84回</td>
+            <td>約 ¥9,400〜</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="loan-note">
+        ※上記は年率3.2%で計算した場合の目安です。実際の金利・支払い額はローン会社の審査により異なります。<br>
+        ※頭金の有無や分割回数は自由にお選びいただけます。詳しくは無料相談時にご案内します。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEDICAL DEDUCTION (医療費控除) ===== -->
+<section class="deduction">
+  <div class="container">
+    <div class="deduction-card aos">
+      <span class="section-tag">🏥 MEDICAL DEDUCTION</span>
+      <h2 class="section-heading"><span class="accent">医療費控除</span>で<br>実質負担を抑えられます</h2>
+
+      <p style="font-size:0.88rem; color:var(--text-sub); margin-bottom:16px; line-height:1.9;">
+        マウスピース矯正は、噛み合わせの改善を目的とする場合、<strong>医療費控除の対象</strong>になります。確定申告で税金の一部が還付されるため、実質的な負担額を軽減できます。
+      </p>
+
+      <div class="deduction-example">
+        <h4>例）年収500万円の方がキャンペーン価格80万円で治療した場合</h4>
+        <div class="deduction-calc">
+          <div class="row">
+            <span class="label">治療費</span>
+            <span class="value">800,000円</span>
+          </div>
+          <div class="row">
+            <span class="label">− 自己負担額の下限</span>
+            <span class="value">100,000円</span>
+          </div>
+          <div class="row">
+            <span class="label">＝ 医療費控除額</span>
+            <span class="value">700,000円</span>
+          </div>
+          <div class="row">
+            <span class="label">× 所得税率（20%）+ 住民税率（10%）</span>
+            <span class="value"></span>
+          </div>
+          <div class="row total">
+            <span class="label">還付される目安</span>
+            <span class="value">約 210,000円</span>
+          </div>
+        </div>
+      </div>
+
+      <p style="font-size:1rem; font-weight:700; color:var(--navy); text-align:center; margin:16px 0;">
+        実質負担 約 <span style="color:var(--coral); font-size:1.4rem;">59万円</span> で矯正できる計算です
+      </p>
+
+      <div class="deduction-point aos">
+        <div class="icon">✅</div>
+        <div>通院の交通費（電車・バス）も控除対象に含められます</div>
+      </div>
+      <div class="deduction-point aos">
+        <div class="icon">✅</div>
+        <div>ご家族の医療費と合算して申告できます</div>
+      </div>
+      <div class="deduction-point aos">
+        <div class="icon">✅</div>
+        <div>デンタルローンで分割払いの場合も、治療を受けた年にまとめて申告OK</div>
+      </div>
+
+      <p class="loan-note">
+        ※還付額は所得や他の控除によって異なります。正確な金額は税務署または税理士にご確認ください。<br>
+        ※審美目的のみの矯正は対象外となる場合があります。噛み合わせ改善を含む治療であれば対象です。
+      </p>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FAQ ===== -->
 <section class="faq">
   <div class="container">
@@ -2296,7 +2610,7 @@ body {
           <span class="faq-q-text">本当に痛みは少ないですか？</span>
           <span class="faq-toggle">+</span>
         </div>
-        <div class="faq-a"><div class="faq-a-inner">はい。形状記憶素材は従来の約1/9の力で歯を動かすため、多くの方が「想像よりずっと楽」とおっしゃいます。不安な方は無料相談で詳しくご説明します。</div></div>
+        <div class="faq-a"><div class="faq-a-inner">はい。形状記憶素材（従来の約1/9の力）に加え、700症例の経験から「どの段階で痛みが出やすいか」を把握しています。事前にお伝えした上で、痛みを最小限に抑える治療設計を行います。</div></div>
       </div>
       <div class="faq-item aos">
         <div class="faq-q" onclick="toggleFaq(this)">
@@ -2314,6 +2628,62 @@ body {
         </div>
         <div class="faq-a"><div class="faq-a-inner">お子様の年齢や歯の状態により最適なプランが異なります。まずは無料相談にてお口の状態を拝見し、最善の選択肢をご提案します。</div></div>
       </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">治療期間はどれくらいですか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">歯並びの状態によりますが、一般的には半年〜2年程度です。軽度のケースなら半年ほどで完了する方もいらっしゃいます。無料相談時に、あなたの歯並びに合わせたおおよその期間をお伝えします。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">マウスピースは1日何時間つけますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">1日20〜22時間の装着が目安です。食事と歯磨きのとき以外はつけていただきます。透明なので、日常生活で周りに気づかれることはほとんどありません。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">通院頻度はどれくらいですか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">1〜2ヶ月に1回程度です。ワイヤー矯正に比べて通院回数が少なく、お仕事や家事で忙しい方でも続けやすいのが特長です。365日年中無休なので、ご都合に合わせて通院いただけます。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">無料相談だけで帰っても大丈夫ですか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">もちろんです。無料相談は「話を聞いて帰るだけ」でまったく問題ありません。無理な勧誘は一切しておりません。ご自宅でじっくり検討していただけます。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">虫歯や歯周病があっても矯正できますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">虫歯や歯周病がある場合は、先にそちらの治療を行ってから矯正を開始します。当院は一般歯科も対応しておりますので、他院に通い直す必要はありません。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">分割払いはできますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">はい。デンタルローンをご利用いただけます。月々¥9,400〜の分割が可能です。クレジットカード・銀行振込・現金払いにも対応しています。詳しくは無料相談時にご案内します。</div></div>
+      </div>
+      <div class="faq-item aos">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span class="faq-q-badge">Q</span>
+          <span class="faq-q-text">他院で「マウスピースでは難しい」と言われましたが対応できますか？</span>
+          <span class="faq-toggle">+</span>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">ぜひ一度ご相談ください。出っ歯・受け口・開咬など、他院で断られた症例も多数治療しています。700症例の経験があるからこそ対応できるケースがあります。まずは無料相談でお口の状態を拝見させてください。</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -2329,15 +2699,15 @@ body {
     <div class="step-list">
       <div class="step-row aos">
         <div class="step-circle">1</div>
-        <div class="step-body"><h4>友だち追加</h4><p>下のボタンから「もりかわ歯科 公式LINE」を追加。</p></div>
+        <div class="step-body"><h4>友だち追加</h4><p>下のボタンから「もりかわ歯科 公式LINE」を友だち追加します。</p></div>
       </div>
       <div class="step-row aos">
         <div class="step-circle">2</div>
-        <div class="step-body"><h4>日程を選ぶ</h4><p>メニューの「無料相談予約」から、ご希望の日時をタップ。</p></div>
+        <div class="step-body"><h4>お名前と希望日程を送信</h4><p>LINEのトーク画面から「お名前」と「ご希望の日程」をメッセージで送るだけ。</p></div>
       </div>
       <div class="step-row aos">
         <div class="step-circle">3</div>
-        <div class="step-body"><h4>予約完了！</h4><p>案内に従って入力するだけ。最短1分で完了します。</p></div>
+        <div class="step-body"><h4>予約確定！</h4><p>スタッフが日程を確認し、LINEで予約確定のご連絡をお送りします。</p></div>
       </div>
     </div>
   </div>
@@ -2348,14 +2718,14 @@ body {
   <div class="blob blob"></div>
   <div class="container">
     <div class="final-box aos">
-      <div class="final-heading">🎉 リニューアル記念キャンペーン</div>
+      <div class="final-heading">もりかわ式マウスピース矯正で、<br>あなたの「ゴール」を一緒に見ませんか？</div>
 
       <div style="text-align:center;font-size:0.88rem;color:var(--text-light);text-decoration:line-through;">通常 88万円</div>
       <div class="final-price" style="text-align:center;"><span class="yen">¥</span>80<span class="unit">万円（税込）</span></div>
 
       <div class="final-counter">
         <span class="live-dot"></span>
-        残り あと <span class="num">4</span> 名様
+        リニューアル記念｜残り あと <span class="num">4</span> 名様
       </div>
 
       <a href="#" class="cta-btn">
